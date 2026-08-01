@@ -13,6 +13,29 @@ const ReactIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" heigh
 
 export const PROJECTS: Project[] = [
   {
+    title: 'TechPro - Product Management System',
+    description: 'A comprehensive product management workspace engineered for techies and developers. Features real-time workspace analytics, project tracking, markdown notes, document vault, and role management.',
+    imageUrl: 'https://ik.imagekit.io/7ionywppdm/techpro.png',
+    tags: ['React', 'TypeScript', 'Product Management', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://techpro-ruby.vercel.app/',
+    githubUrl: 'https://github.com',
+  },
+  {
+    title: 'Statement of Result Issuance & Verification System',
+    description: 'The official digital platform for Federal College of Education (Technical) Bichi. Enables real-time, institutional-grade security verification for academic credentials and statement of results.',
+    imageUrl: 'https://ik.imagekit.io/7ionywppdm/Statement.png',
+    tags: ['React', 'Credential Verification', 'Security', 'Node.js', 'Portal'],
+    liveUrl: 'https://result-ten-nu.vercel.app/',
+    githubUrl: 'https://github.com',
+  },
+  {
+    title: 'OfficeConnect - LAN File Sharing & Conferencing',
+    description: 'A locally hosted file sharing and internal communication suite built for ICT teams. Includes high-speed LAN file transfer, voice & video conferencing, correspondence management, and audit logs.',
+    imageUrl: 'https://ik.imagekit.io/7ionywppdm/officeconnect.png',
+    tags: ['LAN Storage', 'Voice & Video Conferencing', 'File Sharing', 'React', 'Node.js'],
+    githubUrl: 'https://github.com',
+  },
+  {
     title: 'School Management System',
     description: 'A comprehensive system for managing student records, grades, attendance, and school finances. Built with a focus on usability for administrators and teachers.',
     imageUrl: 'https://i.imgur.com/XEiIjfy.png',
