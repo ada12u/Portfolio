@@ -304,9 +304,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     </strong>{' '}
                     has been submitted to{' '}
                     <span className="font-semibold text-neutral-900 dark:text-white">
-                      {COMPANY_INFO.email}
+                      support@techspacen.com.ng
                     </span>
-                    . We will contact you at <strong>{submittedSnapshot.email || submittedSnapshot.phone}</strong> promptly.
+                    . Our engineering and support team will review your requirements and respond promptly. For direct inquiries, you can also write directly to{' '}
+                    <span className="font-semibold text-neutral-900 dark:text-white">
+                      support@techspacen.com.ng
+                    </span>
+                    .
                   </p>
 
                   {activationNeeded && (
