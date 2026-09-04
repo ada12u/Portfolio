@@ -11,59 +11,9 @@ const PythonIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" heig
 const TensorFlowIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>;
 const ReactIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48 0a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>;
 
-export const PROJECTS: Project[] = [
-  {
-    title: 'TechPro - Product Management System',
-    description: 'A comprehensive product management workspace engineered for techies and developers. Features real-time workspace analytics, project tracking, markdown notes, document vault, and role management.',
-    imageUrl: 'https://ik.imagekit.io/7ionywppdm/techpro.png',
-    tags: ['React', 'TypeScript', 'Product Management', 'Tailwind CSS', 'Vercel'],
-    liveUrl: 'https://techpro-ruby.vercel.app/',
-    githubUrl: 'https://github.com',
-  },
-  {
-    title: 'Statement of Result Issuance & Verification System',
-    description: 'The official digital platform for Federal College of Education (Technical) Bichi. Enables real-time, institutional-grade security verification for academic credentials and statement of results.',
-    imageUrl: 'https://ik.imagekit.io/7ionywppdm/Statement.png',
-    tags: ['React', 'Credential Verification', 'Security', 'Node.js', 'Portal'],
-    liveUrl: 'https://result-ten-nu.vercel.app/',
-    githubUrl: 'https://github.com',
-  },
-  {
-    title: 'OfficeConnect - LAN File Sharing & Conferencing',
-    description: 'A locally hosted file sharing and internal communication suite built for ICT teams. Includes high-speed LAN file transfer, voice & video conferencing, correspondence management, and audit logs.',
-    imageUrl: 'https://ik.imagekit.io/7ionywppdm/officeconnect.png',
-    tags: ['LAN Storage', 'Voice & Video Conferencing', 'File Sharing', 'React', 'Node.js'],
-    githubUrl: 'https://github.com',
-  },
-  {
-    title: 'School Management System',
-    description: 'A comprehensive system for managing student records, grades, attendance, and school finances. Built with a focus on usability for administrators and teachers.',
-    imageUrl: 'https://i.imgur.com/XEiIjfy.png',
-    tags: ['Node.js', 'Express', 'MongoDB', 'React'],
-    githubUrl: 'https://github.com',
-  },
-  {
-    title: 'Cooperative Management Portal',
-    description: 'A secure portal for cooperative societies to manage members, contributions, loans, and dividends. Features role-based access control and detailed reporting.',
-    imageUrl: 'https://i.imgur.com/SMs2OHU.png',
-    tags: ['Python', 'Django', 'PostgreSQL', 'JavaScript'],
-    githubUrl: 'https://github.com',
-  },
-  {
-    title: 'CBT Examination System',
-    description: 'A robust computer-based testing platform with features like timed exams, question randomization, automatic grading, and performance analytics.',
-    imageUrl: 'https://i.imgur.com/F7SHytk.png',
-    tags: ['React', 'Node.js', 'Socket.IO', 'MongoDB'],
-    githubUrl: 'https://github.com',
-  },
-  {
-    title: 'Tax Management Application',
-    description: 'A user-friendly application to help individuals and small businesses calculate, track, and manage their tax obligations efficiently.',
-    imageUrl: 'https://i.imgur.com/pP1Jb8v.png',
-    tags: ['JavaScript', 'HTML5', 'CSS3', 'Firebase'],
-    githubUrl: 'https://github.com',
-  },
-];
+import { COMPANY_PROJECTS } from './src/data/companyData';
+
+export const PROJECTS: Project[] = COMPANY_PROJECTS;
 
 export const SKILLS: Skill[] = [
   { name: 'HTML', icon: <HtmlIcon /> },
@@ -83,9 +33,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const NAV_LINKS = [
-    { href: '#about', label: 'About' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#research', label: 'Research' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About Us' },
+    { href: '/services', label: 'Services' },
+    { href: '/portfolio', label: 'Portfolio' },
+    { href: '/resources', label: 'Resources' },
+    { href: '/contact', label: 'Contact' },
 ];

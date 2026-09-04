@@ -4,38 +4,92 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Augustine Ada Okewu | Portfolio</title>
+    <title>TechSpaceNG | Technology Solutions & IT Services</title>
+    <meta name="description" content="TechSpaceNG provides software and app development, web development, networking, server management, cybersecurity, and IT support solutions for businesses and organizations." />
+    <link rel="canonical" href="https://techspacen.com.ng/" />
+    <meta name="author" content="TechSpaceNG" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://techspacen.com.ng/" />
+    <meta property="og:site_name" content="TechSpaceNG" />
+    <meta property="og:title" content="TechSpaceNG | Technology Solutions & IT Services" />
+    <meta property="og:description" content="TechSpaceNG provides software and app development, web development, networking, server management, cybersecurity, and IT support solutions." />
+    <meta property="og:image" content="https://ik.imagekit.io/7ionywppdm/logo.png" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://techspacen.com.ng/" />
+    <meta name="twitter:title" content="TechSpaceNG | Technology Solutions & IT Services" />
+    <meta name="twitter:description" content="TechSpaceNG delivers reliable software, networking, infrastructure, cybersecurity, and IT solutions." />
+    <meta name="twitter:image" content="https://ik.imagekit.io/7ionywppdm/logo.png" />
+
     <link rel="icon" type="image/png" href="https://ik.imagekit.io/7ionywppdm/logo.png" />
     <link rel="apple-touch-icon" href="https://ik.imagekit.io/7ionywppdm/logo.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
             fontFamily: {
-              sans: ['Poppins', 'sans-serif'],
+              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'system-ui', 'sans-serif'],
             },
             colors: {
               primary: '#003366',
               accent: '#FFD700',
-              darkBg: '#0a192f',
+              darkBg: '#050507',
             },
             animation: {
-              'fade-in-up': 'fadeInUp 1s ease-out forwards',
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
             },
             keyframes: {
               fadeInUp: {
-                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '0%': { opacity: '0', transform: 'translateY(16px)' },
                 '100%': { opacity: '1', transform: 'translateY(0)' },
               },
             },
           }
         }
       }
+    </script>
+    <!-- Structured Data: Organization & WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://techspacen.com.ng/#organization",
+          "name": "TechSpaceNG",
+          "url": "https://techspacen.com.ng/",
+          "logo": "https://ik.imagekit.io/7ionywppdm/logo.png",
+          "email": "support@techspacen.com.ng",
+          "telephone": "+2348087124686",
+          "description": "TechSpaceNG is a full-service technology company providing software and app development, web development, networking and Wi-Fi solutions, server installation and management, IT support and maintenance, and cybersecurity services.",
+          "areaServed": "Nigeria",
+          "sameAs": [
+            "https://github.com",
+            "https://linkedin.com",
+            "https://researchgate.net"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://techspacen.com.ng/#website",
+          "url": "https://techspacen.com.ng/",
+          "name": "TechSpaceNG",
+          "description": "Technology Solutions That Move Your Business Forward",
+          "publisher": {
+            "@id": "https://techspacen.com.ng/#organization"
+          }
+        }
+      ]
+    }
     </script>
   <script type="importmap">
 {
@@ -49,7 +103,7 @@
 <link rel="stylesheet" href="/index.css">
 </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>TechSpaceNG provides software development, networking, server management, cybersecurity, and IT support solutions.</noscript>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

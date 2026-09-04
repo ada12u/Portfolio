@@ -1,0 +1,6 @@
+# Robots.txt for TechSpaceNG
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://techspacen.com.ng/sitemap.xml

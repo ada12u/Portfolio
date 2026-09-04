@@ -1,6 +1,6 @@
 {
-  "name": "Augustine Ada Okewu - Portfolio",
-  "description": "A professional portfolio website for Augustine Ada Okewu, showcasing background, skills, and projects as a software developer, educator, and researcher.",
+  "name": "TechSpaceNG - Technology Solutions & IT Services",
+  "description": "TechSpaceNG provides software development, web development, networking, server management, cybersecurity, and IT support solutions for businesses and organizations.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
