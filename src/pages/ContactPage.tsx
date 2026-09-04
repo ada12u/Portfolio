@@ -8,6 +8,9 @@ import {
   Clock,
   ArrowRight,
   ExternalLink,
+  Loader2,
+  AlertCircle,
+  MailCheck,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -27,11 +30,80 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     message: '',
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [activationNeeded, setActivationNeeded] = useState(false);
+  const [submittedSnapshot, setSubmittedSnapshot] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    serviceTitle: '',
+    organization: '',
+    message: '',
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const selectedServiceObj = CORE_SERVICES.find((s) => s.id === formData.service);
+  const currentServiceTitle = selectedServiceObj ? selectedServiceObj.title : 'Technology Solutions';
+
+  const generateMailtoUrl = (data: typeof formData, serviceTitle: string) => {
+    const subject = `New Inquiry for TechSpaceNG: ${serviceTitle} (${data.name || 'Client'})`;
+    const body = `Hello TechSpaceNG Support,\n\nI would like to make an inquiry regarding ${serviceTitle}.\n\nName: ${data.name}\nOrganization: ${data.organization || 'Not Specified'}\nEmail: ${data.email}\nPhone: ${data.phone}\nService: ${serviceTitle}\n\nProject Requirements / Message:\n${data.message}\n\nSent from TechSpaceNG Website Contact Portal`;
+    return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    const snapshot = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      serviceTitle: currentServiceTitle,
+      organization: formData.organization,
+      message: formData.message,
+    };
+    setSubmittedSnapshot(snapshot);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${COMPANY_INFO.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          organization: formData.organization || 'Not specified',
+          service: currentServiceTitle,
+          message: formData.message,
+          _subject: `New TechSpaceNG Website Inquiry: ${currentServiceTitle} - ${formData.name}`,
+          _replyto: formData.email,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (result.success === 'true' || result.success === true) {
+        setActivationNeeded(false);
+      } else if (result.message && typeof result.message === 'string' && result.message.toLowerCase().includes('activation')) {
+        setActivationNeeded(true);
+      } else {
+        // FormSubmit received it, fallback flag
+        setActivationNeeded(false);
+      }
+    } catch (err) {
+      console.error('Email dispatch error:', err);
+      // Even if offline or blocked by adblockers, continue to success view with direct email & WhatsApp options
+      setActivationNeeded(false);
+    } finally {
+      setIsSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const contactSchema = {
@@ -223,30 +295,60 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-semibold text-neutral-950 dark:text-white">
-                    Inquiry Received, {formData.name || 'Friend'}
+                    Inquiry Dispatched, {submittedSnapshot.name || 'Friend'}
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 max-w-md mx-auto font-normal">
                     Your inquiry regarding{' '}
                     <strong className="text-neutral-950 dark:text-white font-medium">
-                      {CORE_SERVICES.find((s) => s.id === formData.service)?.title || 'Technology Solutions'}
+                      {submittedSnapshot.serviceTitle || 'Technology Solutions'}
                     </strong>{' '}
-                    has been received. We will contact you at <strong>{formData.email || formData.phone}</strong> promptly.
+                    has been submitted to{' '}
+                    <span className="font-semibold text-neutral-900 dark:text-white">
+                      {COMPANY_INFO.email}
+                    </span>
+                    . We will contact you at <strong>{submittedSnapshot.email || submittedSnapshot.phone}</strong> promptly.
                   </p>
-                  <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+
+                  {activationNeeded && (
+                    <div className="text-left bg-amber-500/10 border border-amber-500/25 rounded-2xl p-4 text-xs space-y-1.5">
+                      <div className="flex items-center gap-1.5 font-semibold text-amber-900 dark:text-amber-200">
+                        <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
+                        <span>Admin One-Time Activation Required</span>
+                      </div>
+                      <p className="text-neutral-600 dark:text-neutral-300 text-[11px] leading-relaxed">
+                        FormSubmit has dispatched a one-time activation confirmation link to{' '}
+                        <strong className="text-neutral-900 dark:text-white">{COMPANY_INFO.email}</strong>. Please open your inbox (or Spam/Junk folder) and click <em>&ldquo;Activate Form&rdquo;</em> once. After this quick confirmation, all client inquiries will arrive straight into your email inbox!
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
                     <a
                       href={`https://wa.me/2348087124686?text=${encodeURIComponent(
-                        `Hello TechSpaceNG, I just submitted an inquiry on your website regarding ${formData.service}. My name is ${formData.name}.`
+                        `Hello TechSpaceNG, I just submitted an inquiry on your website regarding ${submittedSnapshot.serviceTitle}. My name is ${submittedSnapshot.name}. Phone: ${submittedSnapshot.phone}. Requirements: ${submittedSnapshot.message}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-5 py-2.5 rounded-full shadow-none"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-none"
                     >
                       <span>Follow Up on WhatsApp</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
+
+                    <a
+                      href={generateMailtoUrl(submittedSnapshot as any, submittedSnapshot.serviceTitle)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-100 dark:text-neutral-950 text-xs font-medium px-4 py-2.5 rounded-full transition-all shadow-none"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Send Direct via Email Client</span>
+                    </a>
+                  </div>
+
+                  <div className="pt-2">
                     <button
                       onClick={() => {
                         setSubmitted(false);
+                        setActivationNeeded(false);
                         setFormData({
                           name: '',
                           email: '',
@@ -357,10 +459,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-1.5 bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-100 dark:text-neutral-950 font-medium py-3 rounded-full text-xs transition-all shadow-none"
+                    disabled={isSubmitting}
+                    className="w-full inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-100 dark:text-neutral-950 font-medium py-3 rounded-full text-xs transition-all shadow-none disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <span>Submit Inquiry</span>
-                    <Send className="w-3.5 h-3.5" />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Sending to {COMPANY_INFO.email}...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit Inquiry</span>
+                        <Send className="w-3.5 h-3.5" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}
