@@ -79,27 +79,28 @@ export function App() {
   // Route Resolver
   const renderCurrentPage = () => {
     const cleanPath = currentPath.replace(/\/$/, '') || '/';
+    const lowerPath = cleanPath.toLowerCase();
 
-    if (cleanPath === '/') {
+    if (lowerPath === '/') {
       return <HomePage onNavigate={handleNavigate} />;
     }
-    if (cleanPath === '/about') {
+    if (lowerPath === '/about') {
       return <AboutPage onNavigate={handleNavigate} />;
     }
-    if (cleanPath === '/services') {
+    if (lowerPath === '/services') {
       return <ServicesPage onNavigate={handleNavigate} />;
     }
-    if (cleanPath === '/portfolio') {
+    if (lowerPath === '/portfolio') {
       return <PortfolioPage onNavigate={handleNavigate} />;
     }
-    if (cleanPath.startsWith('/portfolio/')) {
-      const slug = cleanPath.replace('/portfolio/', '');
+    if (lowerPath.startsWith('/portfolio/')) {
+      const slug = cleanPath.replace(/^\/portfolio\//i, '');
       return <PortfolioPage onNavigate={handleNavigate} activeSlug={slug} />;
     }
-    if (cleanPath === '/resources' || cleanPath === '/research') {
+    if (lowerPath === '/resources' || lowerPath === '/research') {
       return <ResourcesPage onNavigate={handleNavigate} />;
     }
-    if (cleanPath === '/contact') {
+    if (lowerPath === '/contact') {
       return <ContactPage onNavigate={handleNavigate} />;
     }
 

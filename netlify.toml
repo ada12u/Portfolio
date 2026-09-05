@@ -1,0 +1,14 @@
+# Netlify Configuration for TechSpaceNG (Vite + React SPA)
+
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+# SPA Rewrite Rule:
+# Serves /index.html with HTTP status 200 for all client-side routes
+# (/services, /about, /portfolio, /contact, /resources),
+# preserving exact URLs, canonicals, status 200, and SEO metadata.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
