@@ -108,7 +108,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200 selection:bg-amber-400 selection:text-slate-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200 selection:bg-amber-400 selection:text-slate-900 w-full max-w-full overflow-x-hidden">
       <Navbar
         currentPath={currentPath}
         onNavigate={handleNavigate}
@@ -116,7 +116,7 @@ export function App() {
         toggleDarkMode={toggleDarkMode}
       />
 
-      <main className="flex-grow">
+      <main className="flex-grow w-full max-w-full overflow-x-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPath.replace(/\/$/, '') || '/'}
@@ -124,6 +124,7 @@ export function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="w-full max-w-full overflow-x-hidden"
           >
             {renderCurrentPage()}
           </motion.div>
